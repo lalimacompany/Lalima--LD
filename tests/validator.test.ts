@@ -122,30 +122,10 @@ describe("MongoDB configuration resolution", () => {
   });
 });
 
-describe("hosted access protection guard", () => {
-  it("allows localhost development and blocks unrestricted Vercel hosting by default", () => {
-    const prevVercel = process.env.VERCEL;
-    const prevConfirmed = process.env.DASHBOARD_HOSTING_PROTECTION_CONFIRMED;
-
-    try {
-      delete process.env.VERCEL;
-      delete process.env.DASHBOARD_HOSTING_PROTECTION_CONFIRMED;
-      expect(evaluateDashboardAccess("127.0.0.1:3000").allowed).toBe(true);
-      expect(evaluateDashboardAccess("localhost:3000").allowed).toBe(true);
-
-      process.env.VERCEL = "1";
-      expect(evaluateDashboardAccess("leads.example.com")).toEqual({
-        allowed: false,
-        reason: "HOSTED_PROTECTION_REQUIRED",
-      });
-
-      process.env.DASHBOARD_HOSTING_PROTECTION_CONFIRMED = "true";
-      expect(evaluateDashboardAccess("leads.example.com").allowed).toBe(true);
-    } finally {
-      if (prevVercel === undefined) delete process.env.VERCEL;
-      else process.env.VERCEL = prevVercel;
-      if (prevConfirmed === undefined) delete process.env.DASHBOARD_HOSTING_PROTECTION_CONFIRMED;
-      else process.env.DASHBOARD_HOSTING_PROTECTION_CONFIRMED = prevConfirmed;
-    }
+describe("centralized access boundary", () => {
+  it("allows access while authentication is deferred", () => {
+    expect(evaluateDashboardAccess("127.0.0.1:3000")).toEqual({ allowed: true });
+    expect(evaluateDashboardAccess("localhost:3000")).toEqual({ allowed: true });
+    expect(evaluateDashboardAccess("leads.example.com")).toEqual({ allowed: true });
   });
 });

@@ -64,10 +64,9 @@ npm run start      # Start production server on 127.0.0.1
 
 ## Authentication Decision & Hosting Protection
 
-- **Current phase:** Application login, signup, OTP, and role management are **intentionally deferred**. This version is intended for local internal use.
-- **Centralized access boundary:** Every page load and API route passes through `evaluateDashboardAccess()` in `src/server/config/auth-guard.ts`. Future authentication/SSO should be integrated there.
-- **Accidental hosted exposure guard:** While authentication is deferred, any hosted deployment (`VERCEL=1` or non-localhost production host) is **blocked by default (`403` on APIs and a restricted notice on `/`)**.
-- **Before sharing any hosted deployment:** Configure approved hosting-level access protection (e.g., Vercel Authentication / SSO / Deployment Protection) covering the **entire application**, including `/`, `/api/dashboard/*`, `/api/dashboard/leads/[id]`, and `/api/dashboard/export`. A hidden URL or `noindex` metadata is **not** access protection. Only after hosting protection is active across all routes should `DASHBOARD_HOSTING_PROTECTION_CONFIRMED=true` be set as a server-side environment variable.
+- **Current phase:** Application login, signup, OTP, and role management are **intentionally deferred**. Per explicit owner confirmation, the temporary hosted-access block was removed so the hosted deployment is currently accessible without login.
+- **Centralized access boundary:** Every page load and API route passes through `evaluateDashboardAccess()` in `src/server/config/auth-guard.ts`. Future authentication/SSO should be integrated there so `/`, `/api/dashboard/*`, `/api/dashboard/leads/[id]`, and `/api/dashboard/export` are protected uniformly.
+- **Recommended security follow-up:** Because lead data includes personal information (names, emails, phone numbers, messages), enable approved hosting-level protection (e.g., Vercel Authentication / Password Protection) or implement application authentication before broad sharing. A hidden URL or `noindex` metadata alone is not access protection.
 - Keep the dashboard on a dedicated Vercel project and a separate subdomain from the public Lalima landing website.
 
 ---

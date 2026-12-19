@@ -100,9 +100,10 @@ All routes use validated `POST` JSON bodies so personal search queries and filte
 
 ## 7. Access Control & Security Decisions
 
-- Authentication is intentionally deferred for this local-first phase; local `dev` and `start` scripts bind to `127.0.0.1`.
-- `src/server/config/auth-guard.ts` blocks hosted (`VERCEL=1` or non-localhost production) access with `403` / restricted UI unless `DASHBOARD_HOSTING_PROTECTION_CONFIRMED=true` is explicitly configured after hosting-level protection (covering `/` and all `/api/dashboard/*` routes) is enabled.
+- Authentication is intentionally deferred in this phase. Per explicit owner confirmation on 19 Dec 2026, the hosted-access restriction in `src/server/config/auth-guard.ts` was removed so the hosted Vercel deployment is accessible without login; this temporary open-access risk is explicitly recorded here.
+- `evaluateDashboardAccess()` remains wired into `/` and every `/api/dashboard/*` route as the centralized integration point for future authentication/authorization.
 - Root metadata sets `robots: { index: false, follow: false }` and APIs emit `X-Robots-Tag: noindex, nofollow`.
+- Recommended follow-up: enable Vercel Deployment Protection or application authentication before broad production sharing, and use a read-only MongoDB user scoped only to the target Lalima database.
 
 ---
 
