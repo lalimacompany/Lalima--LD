@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #faf9f5;
+    color: #121316;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Lalima background texture kept restrained for dashboard readability */
+.bg-lalima-dots {
+  background-image: radial-gradient(rgba(18, 19, 22, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Restrained tactile interaction for primary dashboard buttons */
+.tactile-btn {
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.14s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.14s ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #121316;
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #121316;
+}
+
+/* Table horizontal scroll container styling */
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #f1efe9;
+  border-radius: 9999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #9aa0a6;
+  border-radius: 9999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #5f6368;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-btn:hover:not(:disabled),
+  .tactile-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

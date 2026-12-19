@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build & generated output
+.next/
+out/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# OS & platform files
+.DS_Store
+.vercel/
+
+# Prevent accidental tracking of exported lead CSVs
+*.csv
